@@ -21,6 +21,7 @@ app.use(express.json({ limit: '5mb' }));
 
 // Serve your poster app files (index.html, script.js, Images/, Backgrounds/, etc.)
 app.use(express.static(__dirname));
+app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules/three')));
 
 // Connect once to MongoDB Atlas
 const client = new MongoClient(MONGODB_URI);
