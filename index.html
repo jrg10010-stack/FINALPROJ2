@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>"Final Project"</title>
+    <title>"GLORB"</title>
     <link rel="stylesheet" href="style.css" />
     <!--importing p5.js library-->
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
@@ -12,112 +12,131 @@
       "imports": {
         "three": "/vendor/three/build/three.module.js",
         "three/addons/": "/vendor/three/examples/jsm/"
-
       }
     }
     </script>
     <!--type module thing is cause im importing as three not just reg p5-->
     <script type="module" src="script.js"></script>
   </head>
-<body>
 
-  <div id="loading-screen" aria-live="polite">
-  <div class="loading-box">
-    <p id="loading-title">LOADING ASSETS...</p>
-    <div class="loading-track">
-      <div id="loading-bar"></div>
-    </div>
-    <p id="loading-status">0 / 0</p>
-  </div>
-</div>
+  <body>
 
-<!-- Publish to Library controls -->
-
- <canvas id="canvas"></canvas>
-
-
-    <!-- Top 4 Category Buttons -->
-<div id= "menu-wrapper">
-  
-  <h4 id="panel-title">ADD ITEM</h4>
-
-  <div id="top-menu">
-    <button  class="button15, menu-btn" role="button" data-target="sub-shapes">Shapes</button>
-    <button class="menu-btn" data-target="sub-images">Images</button>
-    <button class="menu-btn" data-target="sub-backgrounds">Backgrounds</button>
-    <button class="menu-btn" data-target="sub-text">Text</button>
-  </div>
-
-  <!-- Sub-buttons underneath (all hidden at first) -->
-  <div id="sub-shapes" class="sub-menu" style="display: none;">
-    <button data-shape="cube">Cube</button>
-    <button data-shape="sphere">Sphere</button>
-    <button data-shape="cone">Cone</button>
-    <button data-shape="pill">Pill</button>
-    <button data-shape="torus">Torus</button>
-    <button data-shape="sparkle">Sparkle</button>
-  </div>
-
-  <div id="sub-images" class="sub-menu" style="display: none;">
-    <button class="image-preset-btn" data-src="Images/IMG_SKELE.png">Skeleton</button>
-    <button class="image-preset-btn" data-src="Images/IMG_GLORB.png">Glorp</button>
-    <button class="image-preset-btn" data-src="Images/IMG.EIN.png">Einstein</button>
-    <button class="image-preset-btn" data-src="Images/IMG_GRASS.png">Grass</button>
-    <button class="image-preset-btn" data-src="Images/IMG_SHARK.png">Shark</button>
-    <button class="image-preset-btn" data-src="Images/IMG_CASTLE.png">Castle</button>
-    <button class="image-preset-btn" data-src="Images/IMG_PALM.png">Palm</button>
-     <button class="image-preset-btn" data-src="Images/IMG_NEBULA.png">Nebula</button>
-  </div>
-
-  <div id="sub-backgrounds" class="sub-menu" style="display: none;">
-    <button data-bg="Backgrounds/BG_SKY_LS.jpg">SKY</button>
-    <button data-bg="Backgrounds/BG_SPACE_LS.jpg">SPACE</button>
-    <button data-bg="Backgrounds/BG_ROOM_LS.jpg">ROOM</button>
-    <button data-bg="Backgrounds/BG_GRID_LS.jpg">GRID</button>
-    <button data-bg="Backgrounds/BG_PLAINS_LS.jpg">PLAINS</button>
-  <div>
-     <label>Saturation: <input type="range" id="bg-saturation-slider" min="0" max="2" step="0.05" value="1"></label>
-  </div>
- 
-  </div>
-
-  <div id="sub-text" class="sub-menu" style="display: none;">
-  <input type="text" id="text-input" placeholder="Type text..." value="Y2K 3D">
-  <button id="btn-add-text">+ Add Text</button>
-  <button id="btn-text-font">Font: Font 1</button>
-  </div>
-      
-  <div id="selection-panel" style="display: none;">
-    <h4 id="panel-title">Selected Item</h4>
-    <div id="shape-controls">
-      <label>Color: <input type="range" id="shape-color-slider" min="0" max="360" value="240"></label>
-      <label>Size: <input type="range" id="shape-size-slider" min="0.2" max="3" step="0.05" value="1"></label>
-      
-      <div id="shape-style-buttons">
-        <button data-style="flat">Flat</button>
-        <button data-style="shiny">Shiny</button>
-        <button data-style="glow">Glow</button>
-        <button data-style="wireframe">Wireframe</button>
-        <button data-style="chrome">Chrome</button>
+    <div id="loading-screen" aria-live="polite">
+      <div class="loading-box">
+        <p id="loading-title">LOADING ASSETS...</p>
+        <div class="loading-track">
+          <div id="loading-bar"></div>
+        </div>
+        <p id="loading-status">0 / 0</p>
       </div>
     </div>
-  
-  
-  </div>
-    <div id="bottom-menu">
-      <button id="btn-orientation" type="button">Orientation: Portrait</button>
-      <button id="btn-duplicate">Duplicate Selected</button>
-      <button id="btn-delete">Delete Selected</button>
-      <button id="btn-export">Export PNG</button>
-      <input id="publisher-name-input" type="text" placeholder="Name" maxlength="40" />
-      <button id="btn-publish-library" type="button">Publish to Library</button>
-      <button id="btn-open-library" type="button" onclick="window.location.href='./library.html'">Open Library</button>
-      <span id="publish-status"></span>
-    </div>
-    
 
+    <!-- Canvas & Under-Canvas Selection Actions -->
+    <div id="canvas-stage">
+      <canvas id="canvas"></canvas>
+      <div id="canvas-actions">
+        <button id="btn-duplicate" type="button">Duplicate Selected</button>
+        <button id="btn-delete" type="button">Delete Selected</button>
+      </div>
     </div>
-  </div>
+
+    <!-- Logo + Control Panel -->
+    <div id="control-panel-column">
+      <img id="panel-logo" src="Images/GLORBLOGO.png" alt="Logo" />
+
+      <div id="menu-wrapper">
+        <h4 id="panel-title">ADD ITEM</h4>
+
+        <!-- Top 4 Category Buttons -->
+        <div id="top-menu">
+          <button class="button15 menu-btn" type="button" data-target="sub-shapes">Shapes</button>
+          <button class="menu-btn" type="button" data-target="sub-images">Images</button>
+          <button class="menu-btn" type="button" data-target="sub-backgrounds">Backgrounds</button>
+          <button class="menu-btn" type="button" data-target="sub-text">Text</button>
+        </div>
+
+        <!-- Sub-buttons underneath (all hidden at first) -->
+        <div id="sub-shapes" class="sub-menu" style="display: none;">
+          <button type="button" data-shape="cube">Cube</button>
+          <button type="button" data-shape="sphere">Sphere</button>
+          <button type="button" data-shape="cone">Cone</button>
+          <button type="button" data-shape="pill">Pill</button>
+          <button type="button" data-shape="torus">Torus</button>
+          <button type="button" data-shape="sparkle">Sparkle</button>
+        </div>
+
+        <div id="sub-images" class="sub-menu" style="display: none;">
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_SKELE.png">Skeleton</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_GLORB.png">Glorp</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG.EIN.png">Einstein</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_GRASS.png">Grass</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_SHARK.png">Shark</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_CASTLE.png">Castle</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_PALM.png">Palm</button>
+          <button type="button" class="image-preset-btn" data-src="Images/IMG_NEBULA.png">Nebula</button>
+        </div>
+
+        <div id="sub-backgrounds" class="sub-menu" style="display: none;">
+          <button type="button" data-bg="Backgrounds/BG_SKY_LS.jpg">SKY</button>
+          <button type="button" data-bg="Backgrounds/BG_SPACE_LS.jpg">SPACE</button>
+          <button type="button" data-bg="Backgrounds/BG_ROOM_LS.jpg">ROOM</button>
+          <button type="button" data-bg="Backgrounds/BG_GRID_LS.jpg">GRID</button>
+          <button type="button" data-bg="Backgrounds/BG_PLAINS_LS.jpg">PLAINS</button>
+          <div>
+            <label>Saturation: <input type="range" id="bg-saturation-slider" min="0" max="2" step="0.05" value="1"></label>
+          </div>
+        </div>
+
+        <div id="sub-text" class="sub-menu" style="display: none;">
+          <input type="text" id="text-input" placeholder="Type text..." value="GLORB">
+          <button type="button" id="btn-add-text">+ Add Text</button>
+          <button type="button" id="btn-text-font">Font: Font 1</button>
+        </div>
+
+        <div id="selection-panel" style="display: none;">
+          <h4 id="panel-title">Selected Item</h4>
+          <div id="shape-controls">
+            <label>Color: <input type="range" id="shape-color-slider" min="0" max="360" value="240"></label>
+            <label>Size: <input type="range" id="shape-size-slider" min="0.2" max="3" step="0.05" value="1"></label>
+
+            <div id="shape-style-buttons">
+              <button type="button" data-style="flat">Flat</button>
+              <button type="button" data-style="shiny">Shiny</button>
+              <button type="button" data-style="glow">Glow</button>
+              <button type="button" data-style="wireframe">Wireframe</button>
+              <button type="button" data-style="chrome">Chrome</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="bottom-menu">
+          <button id="btn-instructions" type="button">Instructions</button>
+          <button id="btn-orientation" type="button">Orientation: Portrait</button>
+          <button id="btn-export" type="button">Export PNG</button>
+          <input id="publisher-name-input" type="text" placeholder="Name or Title" maxlength="40" />
+          <button id="btn-publish-library" type="button">Publish to Library</button>
+          <button id="btn-open-library" type="button" onclick="window.location.href='./library.html'">Open Library</button>
+          <span id="publish-status"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="instructions-title">How to Use</h3>
+          <button id="btn-close-instructions" type="button" aria-label="Close instructions">✕</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Add Items:</strong> Use Shapes, Images, Backgrounds, or Text in the control panel.</p>
+          <p><strong>Move &amp; Rotate:</strong> Click an item on the canvas to select it and move it with the arrows and planes; click the selected item again to toggle between move and rotate. Remember you are in 3D space!</p>
+          <p><strong>Edit:</strong> Use the selection controls to change color, size, style, or text/font.</p>
+          <p><strong>Duplicate &amp; Delete:</strong> Use the buttons under the canvas to duplicate or remove the selected item.</p>
+          <p><strong>Export &amp; Library:</strong> Switch orientation, export a PNG, or publish to the library.</p>
+        </div>
+      </div>
+    </div>
 
   </body>
 </html>

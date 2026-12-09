@@ -93,62 +93,61 @@ function handleSelectionChange(selectedObject) {
 }
 
 function wireUI(controls, manager) {
+  const publishBtn = document.getElementById('btn-publish-library');
+  const nameInput = document.getElementById('publisher-name-input');
+  const publishStatusEl = document.getElementById('publish-status');
 
-const publishBtn = document.getElementById('btn-publish-library');
-const nameInput = document.getElementById('publisher-name-input');
-const statusEl = document.getElementById('publish-status');
-
-if (publishBtn && nameInput) {
-  publishBtn.addEventListener('click', async () => {
-    const name = nameInput.value.trim();
-    if (!name) {
-      if (statusEl) statusEl.textContent = 'Enter your name first.';
-      return;
-    }
-
-    const selectedObject = controls.object;
-    if (selectedObject) controls.detach();
-    render();
-
-    const image = captureSmallJpeg(renderer, 640, 0.72);
-
-    if (selectedObject) {
-      controls.attach(selectedObject);
-      render();
-    }
-
-    publishBtn.disabled = true;
-    if (statusEl) statusEl.textContent = 'Publishing...';
-
-    try {
-      const res = await fetch('/posts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, image }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        if (statusEl) statusEl.textContent = data.error || 'Could not publish.';
-      } else {
-        nameInput.value = '';
-        if (statusEl) {
-          statusEl.innerHTML = 'Published! <a href="./library.html">View Library</a>';
-        }
+  if (publishBtn && nameInput) {
+    publishBtn.addEventListener('click', async () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        if (publishStatusEl) publishStatusEl.textContent = 'Enter your name first.';
+        return;
       }
-    } catch (err) {
-      console.error('Publish failed:', err);
-      if (statusEl) statusEl.textContent = 'Error publishing.';
-    } finally {
-      publishBtn.disabled = false;
-    }
-  });
-}
-  
+
+      const selectedObject = controls.object;
+      if (selectedObject) controls.detach();
+      render();
+
+      const image = captureSmallJpeg(renderer, 640, 0.72);
+
+      if (selectedObject) {
+        controls.attach(selectedObject);
+        render();
+      }
+
+      publishBtn.disabled = true;
+      if (publishStatusEl) publishStatusEl.textContent = 'Publishing...';
+
+      try {
+        const res = await fetch('/posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, image }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          if (publishStatusEl) publishStatusEl.textContent = data.error || 'Could not publish.';
+        } else {
+          nameInput.value = '';
+          if (publishStatusEl) {
+            publishStatusEl.innerHTML = 'Published! <a href="./library.html">View Library</a>';
+          }
+        }
+      } catch (err) {
+        console.error('Publish failed:', err);
+        if (publishStatusEl) publishStatusEl.textContent = 'Error publishing.';
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+  }
+
   // 4. TOP ACTION BUTTONS
   document.getElementById('btn-add-text').addEventListener('click', () => {
     manager.spawnText({
-      message: textInput.value || 'Y2K 3D',
+      message: textInput.value || 'GLORB',
       fontIndex: currentFontIndex,
       hue: Number(colorSlider.value),
     });
@@ -170,13 +169,39 @@ if (publishBtn && nameInput) {
 
     const dataURL = renderer.domElement.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = 'y2k-poster.png';
+    link.download = 'GLORBCREATION.png';
     link.href = dataURL;
     link.click();
 
     if (selectedObject) {
       controls.attach(selectedObject);
       render();
+    }
+  });
+
+  // INSTRUCTIONS MODAL
+  const instructionsModal = document.getElementById('instructions-modal');
+  const btnInstructions = document.getElementById('btn-instructions');
+  const btnCloseInstructions = document.getElementById('btn-close-instructions');
+
+  function openInstructions() {
+    if (instructionsModal) instructionsModal.style.display = 'flex';
+  }
+
+  function closeInstructions() {
+    if (instructionsModal) instructionsModal.style.display = 'none';
+  }
+
+  btnInstructions?.addEventListener('click', openInstructions);
+  btnCloseInstructions?.addEventListener('click', closeInstructions);
+
+  instructionsModal?.addEventListener('click', (e) => {
+    if (e.target === instructionsModal) closeInstructions();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && instructionsModal?.style.display !== 'none') {
+      closeInstructions();
     }
   });
 
@@ -297,7 +322,9 @@ if (publishBtn && nameInput) {
       event.target === renderer.domElement ||
       event.target.closest('#menu-wrapper') ||
       event.target.closest('#selection-panel') ||
-      event.target.closest('#temp-buttons')
+      event.target.closest('#temp-buttons') ||
+      event.target.closest('#canvas-actions') ||
+      event.target.closest('#instructions-modal')
     ) {
       return;
     }
@@ -306,13 +333,14 @@ if (publishBtn && nameInput) {
     handleSelectionChange(null);
     render();
   });
+
   orientationBtn?.addEventListener('click', () => {
-  isLandscape = !isLandscape;
-  orientationBtn.textContent = isLandscape
-    ? 'Orientation: Landscape'
-    : 'Orientation: Portrait';
-  setCanvasOrientation(isLandscape);
-});
+    isLandscape = !isLandscape;
+    orientationBtn.textContent = isLandscape
+      ? 'Orientation: Landscape'
+      : 'Orientation: Portrait';
+    setCanvasOrientation(isLandscape);
+  });
 }
 
 function captureSmallJpeg(renderer, maxWidth = 640, quality = 0.72) {
