@@ -112,10 +112,12 @@
     </div>
     <div>
       <div id="library-publish">
-        <input id="publisher-name-input" type="text" placeholder="Your name" maxlength="40" />
+        <div id="library-publish">
+        <input id="publisher-name-input" type="text" placeholder="Name" maxlength="40" />
         <button id="btn-publish-library" type="button">Publish to Library</button>
-        <a href="./library.html">Open Library</a>
+        <button id="btn-open-library" type="button" onclick="window.location.href='./library.html'">Open Library</button>
         <span id="publish-status"></span>
+      </div>
       </div>
 
     </div>
