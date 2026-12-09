@@ -101,7 +101,7 @@ function wireUI(controls, manager) {
     publishBtn.addEventListener('click', async () => {
       const name = nameInput.value.trim();
       if (!name) {
-        if (publishStatusEl) publishStatusEl.textContent = 'Enter your name first.';
+        if (publishStatusEl) publishStatusEl.textContent = '';
         return;
       }
 
@@ -132,7 +132,7 @@ function wireUI(controls, manager) {
         } else {
           nameInput.value = '';
           if (publishStatusEl) {
-            publishStatusEl.innerHTML = 'Published! <a href="./library.html">View Library</a>';
+            publishStatusEl.textContent = 'Published!';
           }
         }
       } catch (err) {
@@ -147,7 +147,7 @@ function wireUI(controls, manager) {
   // 4. TOP ACTION BUTTONS
   document.getElementById('btn-add-text').addEventListener('click', () => {
     manager.spawnText({
-      message: textInput.value || 'GLORB',
+      message: textInput.value || 'Y2K 3D',
       fontIndex: currentFontIndex,
       hue: Number(colorSlider.value),
     });
@@ -169,7 +169,7 @@ function wireUI(controls, manager) {
 
     const dataURL = renderer.domElement.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = 'GLORBCREATION.png';
+    link.download = 'y2k-poster.png';
     link.href = dataURL;
     link.click();
 
