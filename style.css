@@ -25,3 +25,46 @@
   height: auto;
   object-fit: contain;
 }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 16px;
+}
+
+.modal-box {
+  width: min(460px, 92vw);
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-body p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+  text-transform: none; /* easier to read instructions than all-caps */
+}
+
+.modal-body p:last-child {
+  margin-bottom: 0;
+}
