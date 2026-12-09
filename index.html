@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>"Final Project"</title>
+    <link rel="stylesheet" href="style.css" />
+    <!--importing p5.js library-->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+    <!--importing threeJS-->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+
+      }
+    }
+    </script>
+    <!--type module thing is cause im importing as three not just reg p5-->
+    <script type="module" src="script.js"></script>
+  </head>
+<body>
+
+  <div id="loading-screen" aria-live="polite">
+  <div class="loading-box">
+    <p id="loading-title">LOADING ASSETS...</p>
+    <div class="loading-track">
+      <div id="loading-bar"></div>
+    </div>
+    <p id="loading-status">0 / 0</p>
+  </div>
+</div>
+
+<!-- Publish to Library controls -->
+<div id="library-publish">
+  <input id="publisher-name-input" type="text" placeholder="Your name" maxlength="40" />
+  <button id="btn-publish-library" type="button">Publish to Library</button>
+  <a href="./library.html">Open Library</a>
+  <span id="publish-status"></span>
+</div>
+
+
+ <canvas id="canvas"></canvas>
+
+
+    <!-- Top 4 Category Buttons -->
+<div id= "menu-wrapper">
+  
+  <h4 id="panel-title">ADD ITEM</h4>
+
+  <div id="top-menu">
+    <button  class="button15, menu-btn" role="button" data-target="sub-shapes">Shapes</button>
+    <button class="menu-btn" data-target="sub-images">Images</button>
+    <button class="menu-btn" data-target="sub-backgrounds">Backgrounds</button>
+    <button class="menu-btn" data-target="sub-text">Text</button>
+  </div>
+
+  <!-- Sub-buttons underneath (all hidden at first) -->
+  <div id="sub-shapes" class="sub-menu" style="display: none;">
+    <button data-shape="cube">Cube</button>
+    <button data-shape="sphere">Sphere</button>
+    <button data-shape="cone">Cone</button>
+    <button data-shape="pill">Pill</button>
+    <button data-shape="torus">Torus</button>
+    <button data-shape="sparkle">Sparkle</button>
+  </div>
+
+  <div id="sub-images" class="sub-menu" style="display: none;">
+    <button class="image-preset-btn" data-src="images/IMG_SKELE.png">Skeleton</button>
+    <button class="image-preset-btn" data-src="images/IMG_GLORB.png">Glorp</button>
+    <button class="image-preset-btn" data-src="images/IMG.EIN.png">Einstein</button>
+    <button class="image-preset-btn" data-src="images/IMG_GRASS.png">Grass</button>
+    <button class="image-preset-btn" data-src="images/IMG_SHARK.png">Shark</button>
+    <button class="image-preset-btn" data-src="images/IMG_CASTLE.png">Castle</button>
+    <button class="image-preset-btn" data-src="images/IMG_PALM.png">Palm</button>
+     <button class="image-preset-btn" data-src="images/IMG_NEBULA.png">Nebula</button>
+  </div>
+
+  <div id="sub-backgrounds" class="sub-menu" style="display: none;">
+    <button data-bg="Backgrounds/BG_SKY_LS.jpg">SKY</button>
+    <button data-bg="Backgrounds/BG_SPACE_LS.jpg">SPACE</button>
+    <button data-bg="Backgrounds/BG_ROOM_LS.jpg">ROOM</button>
+    <button data-bg="Backgrounds/BG_GRID_LS.jpg">GRID</button>
+    <button data-bg="Backgrounds/BG_PLAINS_LS.jpg">PLAINS</button>
+  <div>
+     <label>Saturation: <input type="range" id="bg-saturation-slider" min="0" max="2" step="0.05" value="1"></label>
+  </div>
+ 
+  </div>
+
+  <div id="sub-text" class="sub-menu" style="display: none;">
+  <input type="text" id="text-input" placeholder="Type text..." value="Y2K 3D">
+  <button id="btn-add-text">+ Add Text</button>
+  <button id="btn-text-font">Font: Font 1</button>
+  </div>
+      
+  <div id="selection-panel" style="display: none;">
+    <h4 id="panel-title">Selected Item</h4>
+    <div id="shape-controls">
+      <label>Color: <input type="range" id="shape-color-slider" min="0" max="360" value="240"></label>
+      <label>Size: <input type="range" id="shape-size-slider" min="0.2" max="3" step="0.05" value="1"></label>
+      
+      <div id="shape-style-buttons">
+        <button data-style="flat">Flat</button>
+        <button data-style="shiny">Shiny</button>
+        <button data-style="glow">Glow</button>
+        <button data-style="wireframe">Wireframe</button>
+        <button data-style="chrome">Chrome</button>
+      </div>
+    </div>
+  
+  
+  </div>
+    <div id="bottom-menu">
+      <button id="btn-orientation" type="button">Orientation: Portrait</button>
+      <button id="btn-duplicate">Duplicate Selected</button>
+      <button id="btn-delete">Delete Selected</button>
+         <button id="btn-export">Export PNG</button>
+    </div>
+  </div>
+
+  </body>
+</html>
