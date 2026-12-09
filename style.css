@@ -83,8 +83,8 @@ canvas.is-landscape {
 }
 
 #panel-logo {
-  max-width: 240px;
-  max-height: 70px;
+  max-width: 312px;
+  max-height: 91px;
   width: auto;
   height: auto;
   display: block;
@@ -195,6 +195,8 @@ input[type="range"] {
   width: min(460px, 92vw);
   max-height: 85vh;
   overflow-y: auto;
+  background-color: #ffffff;
+  color: #000000;
   padding: 18px 20px;
 }
 
